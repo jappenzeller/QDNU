@@ -1,0 +1,379 @@
+{
+ "generated": "2026-11-23T14:00:56",
+ "expectation": "Jim 2026-11-22: \"with this setup, i'm not sure it will beat the LDA without further revision, it should beat the generic filter.\" L1 predicted to pass; E/I not expected to exceed the LDA bar; nothing stated about L2 or L3.",
+ "guard_lda": {
+  "ok": true,
+  "mean_recomputed": 0.7705719805204165,
+  "mean_stored": 0.7705727272727271,
+  "n_patients": 22,
+  "mismatches": [],
+  "per_patient": {
+   "chb01": 0.8975609756097561,
+   "chb02": 0.8602941176470588,
+   "chb03": 0.8281733746130031,
+   "chb04": 0.6430020283975659,
+   "chb05": 0.65,
+   "chb06": 0.7100000000000001,
+   "chb07": 0.8055555555555556,
+   "chb08": 0.4025423728813559,
+   "chb09": 0.5694444444444444,
+   "chb10": 0.9957264957264957,
+   "chb11": 0.9941239316239316,
+   "chb13": 0.8069444444444445,
+   "chb14": 0.5791245791245792,
+   "chb15": 0.6838518518518518,
+   "chb16": 1.0,
+   "chb17": 0.38461538461538464,
+   "chb18": 0.640198511166253,
+   "chb19": 0.9842105263157894,
+   "chb20": 0.8720538720538721,
+   "chb21": 0.9629629629629629,
+   "chb22": 0.7058823529411764,
+   "chb23": 0.9763157894736841
+  }
+ },
+ "guard_krot": {
+  "max_abs_real_eigenvalue": 5.551115123125783e-17,
+  "conservation_residual": 1.1102230246251565e-16,
+  "ok": true,
+  "kappa": [
+   0.9779271363886314,
+   0.8298149786831309,
+   0.5410398374640172,
+   0.7387721134947035
+  ],
+  "g": [
+   0.11991311611189061,
+   -0.05063149666610666,
+   0.13070348939557705,
+   -0.06080632023778535
+  ],
+  "c": -0.15965185234984564
+ },
+ "guard_power": {
+  "power_available": false,
+  "log_tr_sd": 5.666591744887659e-16,
+  "tolerance": 1e-09,
+  "trace_min": 7.9999999999999805,
+  "trace_max": 8.000000000000018,
+  "n_windows": 4790,
+  "note": "log tr C is constant: every cached covariance is a correlation matrix (unit diagonal, tr C = 8) because P2REV-02 preprocessing z-scores each channel before forming the covariance. \"Shape plus power\" and \"power alone\" are not computable from this cache."
+ },
+ "power_available": false,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "labellings": [
+  "strict",
+  "original"
+ ],
+ "primary_labelling": "strict",
+ "n_restarts": 8,
+ "lda_bar": 0.774,
+ "L1": {
+  "statement": "E/I layer A, shape only, exceeds the mean of the five generic filters in mean raw AUC, with the 95 % CI of the paired difference excluding zero",
+  "ei_A_shape_mean_auc": 0.7346,
+  "filter_means": [
+   0.7374,
+   0.7732,
+   0.7618,
+   0.7467,
+   0.7127
+  ],
+  "filter_mean_of_means": 0.7463,
+  "paired_at_seed0": {
+   "comparison": "ei_A_shape - mean(5 generic filters, shape)",
+   "labelling": "strict",
+   "mean_diff": 0.0021,
+   "ci_lo": -0.0575,
+   "ci_hi": 0.0587,
+   "wilcoxon_p": 0.7262,
+   "rank_biserial": 0.0909,
+   "n": 22
+  },
+  "exceeds": false,
+  "ci_excludes_zero": false,
+  "pass_": false
+ },
+ "L2": {
+  "statement": "E/I layer A plus power is within 0.05 of 0.774 in mean raw AUC",
+  "bar": 0.774,
+  "margin": 0.05,
+  "evaluable": false,
+  "ei_A_shape_power_mean_auc": null,
+  "gap": null,
+  "pass_": null,
+  "reason": "log tr C is constant: every cached covariance is a correlation matrix (unit diagonal, tr C = 8) because P2REV-02 preprocessing z-scores each channel before forming the covariance. \"Shape plus power\" and \"power alone\" are not computable from this cache.",
+  "shape_only_mean_auc_not_L2": 0.7346,
+  "shape_only_gap_not_L2": -0.0394,
+  "shape_only_within_margin_not_L2": true
+ },
+ "L3": {
+  "statement": "across the 22 folds, the learned kappa_k and delta_k of each unit have a coefficient of variation below 0.5 at seed 0",
+  "labelling": "strict",
+  "threshold": 0.5,
+  "per_setting": {
+   "unit1_kappa": {
+    "mean": 2.019,
+    "sd": 2.6469,
+    "cv": 1.311,
+    "n_folds": 22
+   },
+   "unit1_delta": {
+    "mean": -11.2861,
+    "sd": 11.8934,
+    "cv": 1.0538,
+    "n_folds": 22
+   },
+   "unit2_kappa": {
+    "mean": 1.8908,
+    "sd": 2.8689,
+    "cv": 1.5173,
+    "n_folds": 22
+   },
+   "unit2_delta": {
+    "mean": -0.1646,
+    "sd": 9.741,
+    "cv": 59.1632,
+    "n_folds": 22
+   },
+   "unit3_kappa": {
+    "mean": 1.7114,
+    "sd": 3.9052,
+    "cv": 2.2819,
+    "n_folds": 22
+   },
+   "unit3_delta": {
+    "mean": 7.9815,
+    "sd": 9.1355,
+    "cv": 1.1446,
+    "n_folds": 22
+   },
+   "unit4_kappa": {
+    "mean": 3.0751,
+    "sd": 6.4927,
+    "cv": 2.1114,
+    "n_folds": 22
+   },
+   "unit4_delta": {
+    "mean": 3.4692,
+    "sd": 15.1141,
+    "cv": 4.3567,
+    "n_folds": 22
+   }
+  },
+  "n_below": 0,
+  "n_total": 8,
+  "pass_": false
+ },
+ "p_class_means": [
+  {
+   "fold": "chb01",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.06386989882262555,
+   "train_class1": 0.10051021295471457,
+   "test_class0": 0.06274714259549048,
+   "test_class1": 0.11629395279380447
+  },
+  {
+   "fold": "chb02",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.1507974383266903,
+   "train_class1": 0.17931312718947745,
+   "test_class0": 0.1645386188166798,
+   "test_class1": 0.18595103768785706
+  },
+  {
+   "fold": "chb03",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.06603318035163262,
+   "train_class1": 0.10258689287990226,
+   "test_class0": 0.06854107260939962,
+   "test_class1": 0.08068372798476203
+  },
+  {
+   "fold": "chb04",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.060549534779660366,
+   "train_class1": 0.09227726207083968,
+   "test_class0": 0.062148316493469316,
+   "test_class1": 0.09473280370627138
+  },
+  {
+   "fold": "chb05",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.09462606929389418,
+   "train_class1": 0.13025470927251628,
+   "test_class0": 0.11943661679108246,
+   "test_class1": 0.12313057162005993
+  },
+  {
+   "fold": "chb06",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.07749646983862164,
+   "train_class1": 0.10551589815803152,
+   "test_class0": 0.07237824541763305,
+   "test_class1": 0.09926154660294242
+  },
+  {
+   "fold": "chb07",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08882621743353088,
+   "train_class1": 0.12015271394439106,
+   "test_class0": 0.061073788791502194,
+   "test_class1": 0.11514064638831592
+  },
+  {
+   "fold": "chb08",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.0627153994201052,
+   "train_class1": 0.09244722240080679,
+   "test_class0": 0.10598612649432801,
+   "test_class1": 0.08721210278884951
+  },
+  {
+   "fold": "chb09",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08258530121104327,
+   "train_class1": 0.11783543427246335,
+   "test_class0": 0.0919003735607793,
+   "test_class1": 0.10348917979589532
+  },
+  {
+   "fold": "chb10",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.06757074864595888,
+   "train_class1": 0.08868919839332706,
+   "test_class0": 0.061295962863245186,
+   "test_class1": 0.13604175910605593
+  },
+  {
+   "fold": "chb11",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.1030328139334438,
+   "train_class1": 0.13268039292147157,
+   "test_class0": 0.10931310716756004,
+   "test_class1": 0.2139707427546579
+  },
+  {
+   "fold": "chb13",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.3411275723014989,
+   "train_class1": 0.37210397664770517,
+   "test_class0": 0.32706835205257523,
+   "test_class1": 0.27097970053285986
+  },
+  {
+   "fold": "chb14",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08833116923921097,
+   "train_class1": 0.12163349533308468,
+   "test_class0": 0.07522762121208862,
+   "test_class1": 0.07177402079358572
+  },
+  {
+   "fold": "chb15",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08037841793275213,
+   "train_class1": 0.12484660530180487,
+   "test_class0": 0.08361284001728767,
+   "test_class1": 0.09365321430704492
+  },
+  {
+   "fold": "chb16",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.16055305319121646,
+   "train_class1": 0.19249166408448712,
+   "test_class0": 0.14293640628642876,
+   "test_class1": 0.1727903480968012
+  },
+  {
+   "fold": "chb17",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08652101106654211,
+   "train_class1": 0.12139761739887807,
+   "test_class0": 0.10236429224865802,
+   "test_class1": 0.11882194638069124
+  },
+  {
+   "fold": "chb18",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08315033445097511,
+   "train_class1": 0.10976493605101023,
+   "test_class0": 0.04141945667695559,
+   "test_class1": 0.09737770283727103
+  },
+  {
+   "fold": "chb19",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.30022133958052877,
+   "train_class1": 0.3269686180854452,
+   "test_class0": 0.2830516856501013,
+   "test_class1": 0.3154404461340482
+  },
+  {
+   "fold": "chb20",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.07971683071662464,
+   "train_class1": 0.10992305398849612,
+   "test_class0": 0.10126859519689346,
+   "test_class1": 0.1604160585989679
+  },
+  {
+   "fold": "chb21",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.08830335651607155,
+   "train_class1": 0.11976322159313689,
+   "test_class0": 0.07586215686624946,
+   "test_class1": 0.07554552363785105
+  },
+  {
+   "fold": "chb22",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.1207467637105969,
+   "train_class1": 0.1551695706055423,
+   "test_class0": 0.1126129415998805,
+   "test_class1": 0.1382686440305813
+  },
+  {
+   "fold": "chb23",
+   "seed": 0,
+   "labelling": "strict",
+   "train_class0": 0.089991034783083,
+   "train_class1": 0.11778508781110056,
+   "test_class0": 0.09833424426280257,
+   "test_class1": 0.10474776804459417
+  }
+ ],
+ "runtime_s": 15338.9
+}

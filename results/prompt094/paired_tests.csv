@@ -1,0 +1,11 @@
+comparison,labelling,mean_diff,ci_lo,ci_hi,wilcoxon_p,rank_biserial,n
+"ei_A_shape - mean(5 generic filters, shape)",strict,0.0021,-0.0575,0.0587,0.7262,0.0909,22
+ei_A_shape - lda36,strict,0.0138,-0.054,0.0895,0.924,0.0317,22
+ei_A_shape - template,strict,0.0266,-0.07,0.105,0.0854,0.44,22
+ei_A_shape - power,strict,nan,nan,nan,nan,0.0,0
+ei_B_shape - ei_A_shape,strict,0.0176,-0.0311,0.0652,0.799,0.0931,22
+"ei_A_shape - mean(5 generic filters, shape)",original,-0.0221,-0.0606,0.0145,0.5879,-0.1383,22
+ei_A_shape - lda36,original,0.0229,-0.0344,0.0914,0.924,0.0277,22
+ei_A_shape - template,original,-0.0296,-0.0991,0.033,0.6327,-0.1225,22
+ei_A_shape - power,original,nan,nan,nan,nan,0.0,0
+ei_B_shape - ei_A_shape,original,0.0056,-0.0401,0.0464,0.9493,0.0198,22
