@@ -224,12 +224,16 @@ def sqrtm_spd(R: np.ndarray):
 
 
 def williamson(R: np.ndarray, Omega: np.ndarray = OMEGA):
-    """R = S D S^T with D = diag(nu_1..nu_8, nu_1..nu_8) and S^T Omega S = Omega.
+    """R = S D S^T with D = diag(nu_1..nu_n, nu_1..nu_n) and S^T Omega S = Omega.
 
     The recipe is the spec's: A = R^{1/2} Omega R^{1/2} antisymmetrised, real
     Schur, one 2x2 block per mode with off-diagonal +/- nu_k, Schur vectors
     swapped where the upper-right entry is negative so nu_k > 0, modes sorted
     by nu descending, Q' = [all q1 | all q2], S = R^{1/2} Q' D^{-1/2}.
+
+    Size-generic: n = R.shape[0] // 2 and Omega is passed in, so the same code
+    serves PROMPT 095's 8 units (16x16) and PROMPT 096's 4 units (8x8).
+    Pass omega_matrix(n); the default is this prompt's 16x16.
     """
     from scipy.linalg import schur
     n = R.shape[0] // 2
@@ -259,7 +263,8 @@ def williamson(R: np.ndarray, Omega: np.ndarray = OMEGA):
 
 
 def decomposition_checks(R, S, nu, dd, Omega=OMEGA):
-    """The three checks the spec requires on every window."""
+    """The three checks the spec requires on every window. Size-generic:
+    pass the Omega that was used, omega_matrix(len(nu))."""
     resid_R = float(np.max(np.abs(S @ np.diag(dd) @ S.T - R)))
     resid_sympl = float(np.max(np.abs(S.T @ Omega @ S - Omega)))
     ev = np.linalg.eigvals(1j * Omega @ R)
@@ -275,7 +280,7 @@ def decomposition_checks(R, S, nu, dd, Omega=OMEGA):
 
 
 def squeeze_from_S(S: np.ndarray) -> np.ndarray:
-    """r_k = log sigma_k(S), the eight largest singular values."""
+    """r_k = log sigma_k(S), the n largest singular values (n = S.shape[0]//2)."""
     sv = np.linalg.svd(S, compute_uv=False)
     return np.log(sv[:S.shape[0] // 2])
 
