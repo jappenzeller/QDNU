@@ -1,0 +1,304 @@
+{
+ "generated": "2026-11-27T04:39:51",
+ "expectation": "Jim 2026-11-26: \"i think phase shift pairing may have some information, i think what it needs is forward and back projection for the pairing, but shifted back plus current may help, still hard to determine how phase information is useful\"",
+ "guard1": {
+  "n_windows": 4790,
+  "max_abs_cov_diff": 0.0,
+  "meta_mismatches": 0,
+  "preprocess_max_dev": 0.0,
+  "count_match": true,
+  "tol": 1e-10,
+  "per_patient": {
+   "chb01": 0.0,
+   "chb02": 0.0,
+   "chb03": 0.0,
+   "chb04": 0.0,
+   "chb05": 0.0,
+   "chb06": 0.0,
+   "chb07": 0.0,
+   "chb08": 0.0,
+   "chb09": 0.0,
+   "chb10": 0.0,
+   "chb11": 0.0,
+   "chb13": 0.0,
+   "chb14": 0.0,
+   "chb15": 0.0,
+   "chb16": 0.0,
+   "chb17": 0.0,
+   "chb18": 0.0,
+   "chb19": 0.0,
+   "chb20": 0.0,
+   "chb21": 0.0,
+   "chb22": 0.0,
+   "chb23": 0.0
+  },
+  "ok": true
+ },
+ "guard2": {
+  "mean_recomputed": 0.7705719805204165,
+  "bar": 0.7706,
+  "diff_to_bar": 2.801947958341877e-05,
+  "n_patients": 22,
+  "mismatches": [],
+  "per_patient": {
+   "chb01": 0.8975609756097561,
+   "chb02": 0.8602941176470588,
+   "chb03": 0.8281733746130031,
+   "chb04": 0.6430020283975659,
+   "chb05": 0.65,
+   "chb06": 0.7100000000000001,
+   "chb07": 0.8055555555555556,
+   "chb08": 0.4025423728813559,
+   "chb09": 0.5694444444444444,
+   "chb10": 0.9957264957264957,
+   "chb11": 0.9941239316239316,
+   "chb13": 0.8069444444444445,
+   "chb14": 0.5791245791245792,
+   "chb15": 0.6838518518518518,
+   "chb16": 1.0,
+   "chb17": 0.38461538461538464,
+   "chb18": 0.640198511166253,
+   "chb19": 0.9842105263157894,
+   "chb20": 0.8720538720538721,
+   "chb21": 0.9629629629629629,
+   "chb22": 0.7058823529411764,
+   "chb23": 0.9763157894736841
+  },
+  "ok": true
+ },
+ "guard3": {
+  "analytic_2x2": [
+   {
+    "c": 0.1,
+    "r": 0.05016767386553782,
+    "r_exact": 0.0501676738655378,
+    "r_err": 2.0816681711721685e-17,
+    "nu": 0.9949874371066195,
+    "nu_exact": 0.99498743710662,
+    "nu_err": 4.440892098500626e-16
+   },
+   {
+    "c": 0.3,
+    "r": 0.15475980210155585,
+    "r_exact": 0.15475980210155588,
+    "r_err": 2.7755575615628914e-17,
+    "nu": 0.9539392014169453,
+    "nu_exact": 0.9539392014169457,
+    "nu_err": 3.3306690738754696e-16
+   },
+   {
+    "c": 0.5,
+    "r": 0.27465307216702717,
+    "r_exact": 0.27465307216702745,
+    "r_err": 2.7755575615628914e-16,
+    "nu": 0.8660254037844384,
+    "nu_exact": 0.8660254037844386,
+    "nu_err": 2.220446049250313e-16
+   },
+   {
+    "c": 0.7,
+    "r": 0.4336502638470266,
+    "r_exact": 0.4336502638470266,
+    "r_err": 0.0,
+    "nu": 0.7141428428542849,
+    "nu_exact": 0.714142842854285,
+    "nu_err": 1.1102230246251565e-16
+   },
+   {
+    "c": 0.9,
+    "r": 0.7361097447916104,
+    "r_exact": 0.7361097447916102,
+    "r_err": 2.220446049250313e-16,
+    "nu": 0.435889894354067,
+    "nu_exact": 0.4358898943540673,
+    "nu_err": 2.7755575615628914e-16
+   }
+  ],
+  "analytic_max_err": 4.440892098500626e-16,
+  "analytic_ok": true,
+  "simulated": {
+   "r_tot": 0.006441522616021346,
+   "surr_min": 0.004323511617322428,
+   "surr_max": 0.010801062253558182,
+   "surr_mean": 0.0069970044297232884,
+   "inside": true,
+   "checks": {
+    "resid_R": 2.4980018054066022e-15,
+    "resid_sympl": 5.995204332975845e-15,
+    "resid_nu": 4.440892098500626e-15,
+    "ok": true
+   }
+  },
+  "simulated_ok": true,
+  "proper_part": {
+   "max_abs_r": 3.1974423109204e-14,
+   "tol": 1e-06,
+   "ok": true
+  },
+  "proper_ok": true,
+  "ok": true
+ },
+ "decomposition_failures": 0,
+ "n_window_pairing_rows": 23950,
+ "subjects": [
+  "chb01",
+  "chb02",
+  "chb03",
+  "chb04",
+  "chb05",
+  "chb06",
+  "chb07",
+  "chb08",
+  "chb09",
+  "chb10",
+  "chb11",
+  "chb13",
+  "chb14",
+  "chb15",
+  "chb16",
+  "chb17",
+  "chb18",
+  "chb19",
+  "chb20",
+  "chb21",
+  "chb22",
+  "chb23"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "labellings": [
+  "original",
+  "strict"
+ ],
+ "primary_labelling": "strict",
+ "n_surrogates": 19,
+ "lags_samples": [
+  3,
+  6,
+  16,
+  32
+ ],
+ "lags_ms": [
+  11.71875,
+  23.4375,
+  62.5,
+  125.0
+ ],
+ "F1": {
+  "statement": "pairing H, strict: the fraction of ictal windows above floor, averaged over patients, exceeds 0.05 with the lower end of its 95 % patient-bootstrap CI above 0.05",
+  "ictal_fraction": 0.1953,
+  "ci_lo": 0.1248,
+  "ci_hi": 0.2861,
+  "interictal_fraction": 0.1916,
+  "alpha": 0.05,
+  "n_patients": 22,
+  "pass_": true
+ },
+ "F2": {
+  "statement": "pairing H: mean excess r_tot, ictal minus interictal, paired over patients, 95 % CI excludes zero",
+  "mean_diff": 0.000622,
+  "ci_lo": -0.003008,
+  "ci_hi": 0.004615,
+  "wilcoxon_p": 0.94927,
+  "rank_biserial": 0.0198,
+  "mean_ictal": 0.00315,
+  "mean_interictal": 0.002528,
+  "n_patients": 22,
+  "pass_": false
+ },
+ "F3": {
+  "statement": "at least one of rungs 1, 2, 3a-3d at full dimension exceeds rung 0 in mean raw AUC (10-seed average) with the 95 % CI of the paired difference excluding zero",
+  "labelling": "strict",
+  "basis": "seedavg",
+  "n_comparisons": 6,
+  "comparisons": [
+   {
+    "comparison": "rung1 - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": 0.0292,
+    "ci_lo": -0.0126,
+    "ci_hi": 0.0725,
+    "wilcoxon_p": 0.26152,
+    "holm_p": 1.0,
+    "rank_biserial": 0.2806,
+    "n": 22
+   },
+   {
+    "comparison": "rung2 - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": 0.0286,
+    "ci_lo": -0.0138,
+    "ci_hi": 0.0718,
+    "wilcoxon_p": 0.305309,
+    "holm_p": 1.0,
+    "rank_biserial": 0.2569,
+    "n": 22
+   },
+   {
+    "comparison": "rung3a - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": 0.0739,
+    "ci_lo": -0.0078,
+    "ci_hi": 0.1469,
+    "wilcoxon_p": 0.017201,
+    "holm_p": 0.103206,
+    "rank_biserial": 0.5731,
+    "n": 22
+   },
+   {
+    "comparison": "rung3b - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": 0.0469,
+    "ci_lo": -0.0353,
+    "ci_hi": 0.1205,
+    "wilcoxon_p": 0.120677,
+    "holm_p": 0.603385,
+    "rank_biserial": 0.3834,
+    "n": 22
+   },
+   {
+    "comparison": "rung3c - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": -0.0064,
+    "ci_lo": -0.0529,
+    "ci_hi": 0.0411,
+    "wilcoxon_p": 0.823729,
+    "holm_p": 1.0,
+    "rank_biserial": -0.0593,
+    "n": 22
+   },
+   {
+    "comparison": "rung3d - rung0 (full)",
+    "labelling": "strict",
+    "basis": "seedavg",
+    "mean_diff": -0.0142,
+    "ci_lo": -0.0811,
+    "ci_hi": 0.051,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0,
+    "rank_biserial": -0.004,
+    "n": 22
+   }
+  ],
+  "n_winners": 0,
+  "winners": [],
+  "sensitivity_note": "with 22 patients and 10-seed averaging, PROMPT 094 could resolve paired differences of about +/-0.04 AUC; a smaller difference will not be detected here",
+  "pass_": false
+ },
+ "runtime_s": 32820.7
+}

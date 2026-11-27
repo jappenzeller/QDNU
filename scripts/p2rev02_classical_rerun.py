@@ -202,9 +202,14 @@ def edf_channel_info(path: Path):
     return len(labels), sum(1 for m in montage if m in labels)
 
 
-def cache_subject(subject_dir: Path):
-    """Extract features for all candidate windows of one subject."""
-    subject = subject_dir.name
+def build_window_plan(subject_dir: Path):
+    """The candidate-window plan for one subject: a list of
+    (file, start, end, kind, seizure_id), plus the parsed seizure list.
+
+    Lifted verbatim out of cache_subject so that other prompts can rebuild
+    exactly the same windows from the EDFs (PROMPT 095). Returns None when
+    the subject has no summary file, which is what cache_subject did.
+    """
     summary = list(subject_dir.glob('*-summary.txt'))
     if not summary:
         return None
@@ -236,6 +241,17 @@ def cache_subject(subject_dir: Path):
             plan.append((f.name, t, t + WINDOW_SEC, KIND_INTER, 0))
             t += INTERICTAL_SPACING
             n += 1
+
+    return plan, seizures
+
+
+def cache_subject(subject_dir: Path):
+    """Extract features for all candidate windows of one subject."""
+    subject = subject_dir.name
+    planned = build_window_plan(subject_dir)
+    if planned is None:
+        return None
+    plan, seizures = planned
 
     X2a, X2b, covs, kinds, sids, files, starts = [], [], [], [], [], [], []
     # group reads by file; segments were already tiled, so each plan row is
