@@ -1,0 +1,1307 @@
+{
+ "generated": "2026-11-27T18:37:33",
+ "expectation": "Jim 2026-11-27, on PROMPT 097's reversed result: \"the reversed result makes sense once i think about it some more, check the wiring difference first, then check the classical twin, then stop, don't want to get off track too far\"",
+ "prediction": "Part 1: the PROMPT 097 direction holds, Method A is steadier than Method B, when both sit at the same excitatory level. Part 2: no expectation stated.",
+ "n_patients": 22,
+ "subjects": [
+  "chb01",
+  "chb02",
+  "chb03",
+  "chb04",
+  "chb05",
+  "chb06",
+  "chb07",
+  "chb08",
+  "chb09",
+  "chb10",
+  "chb11",
+  "chb13",
+  "chb14",
+  "chb15",
+  "chb16",
+  "chb17",
+  "chb18",
+  "chb19",
+  "chb20",
+  "chb21",
+  "chb22",
+  "chb23"
+ ],
+ "dry_run": false,
+ "eta097": {
+  "3.0": 0.1125,
+  "6.0": 0.17500000000000002,
+  "10.0": 0.25625000000000003,
+  "20.0": 0.425
+ },
+ "eta097_source": "results/prompt097/cache/calibration.json",
+ "settings": {
+  "gamma": 0.05,
+  "f0": [
+   3.0,
+   6.0,
+   10.0,
+   20.0
+  ],
+  "cells": [
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.4,
+    0.2
+   ]
+  ],
+  "primary_cell": [
+   0.2,
+   0.2
+  ],
+  "burn_in_sec": 2.0,
+  "match_target": 0.15,
+  "match_tol": 0.003,
+  "labellings": [
+   "strict",
+   "original"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "p2rev02_lda_bar": 0.774,
+  "rungs": [
+   "0",
+   "1",
+   "2A",
+   "2B"
+  ],
+  "rung_label": {
+   "0": "linear band power through the unit filter",
+   "1": "one leaking qubit, couplings off",
+   "2A": "full unit, Method A, primary cell",
+   "2B": "full unit, Method B, primary cell"
+  },
+  "channels": [
+   "FP1-F7",
+   "F7-T7",
+   "FP1-F3",
+   "F3-C3",
+   "FP2-F8",
+   "F8-T8",
+   "FP2-F4",
+   "F4-C4"
+  ]
+ },
+ "guard1": {
+  "n_patients": 22,
+  "n_windows": 4790,
+  "max_abs_cov_diff": 0.0,
+  "meta_mismatches": 0,
+  "preprocess_max_dev": 0.0,
+  "count_match": true,
+  "cache_max_dev": 0.0,
+  "cache_pad_max": 0.0,
+  "length_mismatches": 0,
+  "tol": 1e-10,
+  "per_patient": {
+   "chb01": 0.0,
+   "chb02": 0.0,
+   "chb03": 0.0,
+   "chb04": 0.0,
+   "chb05": 0.0,
+   "chb06": 0.0,
+   "chb07": 0.0,
+   "chb08": 0.0,
+   "chb09": 0.0,
+   "chb10": 0.0,
+   "chb11": 0.0,
+   "chb13": 0.0,
+   "chb14": 0.0,
+   "chb15": 0.0,
+   "chb16": 0.0,
+   "chb17": 0.0,
+   "chb18": 0.0,
+   "chb19": 0.0,
+   "chb20": 0.0,
+   "chb21": 0.0,
+   "chb22": 0.0,
+   "chb23": 0.0
+  },
+  "ok": true,
+  "g097_2": {
+   "n_density_matrices": 1000,
+   "trace_tol": 1e-12,
+   "eig_tol": -1e-12,
+   "per_step": {
+    "pump": {
+     "trace_err": 6.661338147750939e-16,
+     "min_eig": 5.495535125683379e-06
+    },
+    "drive": {
+     "trace_err": 4.440892098500626e-16,
+     "min_eig": 5.49553512562307e-06
+    },
+    "pushback": {
+     "trace_err": 2.220446049250313e-16,
+     "min_eig": 5.005870274903083e-05
+    },
+    "leak": {
+     "trace_err": 4.440892098500626e-16,
+     "min_eig": 0.0017042484032839436
+    }
+   },
+   "ok": true
+  },
+  "g097_3": {
+   "on": {
+    "f": 10.0,
+    "mean_pE_tail": 0.24499563872814178,
+    "max_pI": 0.0
+   },
+   "off": {
+    "f": 20.0,
+    "mean_pE_tail": 0.000919551239348948,
+    "max_pI": 0.0
+   },
+   "target": 0.245,
+   "tol": 0.005,
+   "off_bar": 0.002,
+   "pI_zero": true,
+   "ok": true
+  },
+  "seconds": 9.6
+ },
+ "guard3": {
+  "subject": "chb01",
+  "n_windows": 50,
+  "n_series": 400,
+  "eta": 0.001,
+  "rel_tol": 0.01,
+  "per_f0": {
+   "3.0": {
+    "mean_rung0": 318.3299939338008,
+    "mean_pE_scaled": 318.1624888863049,
+    "rel_diff_of_means": 0.0005261993864476976,
+    "max_rel_diff_per_series": 0.003808065879891256,
+    "n_series": 400
+   },
+   "6.0": {
+    "mean_rung0": 113.62294212075824,
+    "mean_pE_scaled": 113.59910245447674,
+    "rel_diff_of_means": 0.00020981384425133718,
+    "max_rel_diff_per_series": 0.0013423520939889386,
+    "n_series": 400
+   },
+   "10.0": {
+    "mean_rung0": 41.96593253515186,
+    "mean_pE_scaled": 41.96283765276641,
+    "rel_diff_of_means": 7.374749465783811e-05,
+    "max_rel_diff_per_series": 0.0005667582287697231,
+    "n_series": 400
+   },
+   "20.0": {
+    "mean_rung0": 8.405212816128051,
+    "mean_pE_scaled": 8.405095276667215,
+    "rel_diff_of_means": 1.3984114787769845e-05,
+    "max_rel_diff_per_series": 4.469977242590213e-05,
+    "n_series": 400
+   }
+  },
+  "worst_rel_diff_of_means": 0.0005261993864476976,
+  "ok": true
+ },
+ "rungs": {
+  "seconds": 169.0,
+  "worst_trace_err": 6.106226635438361e-13,
+  "n_values": 613120,
+  "patient_seconds": {
+   "chb01": 134.3,
+   "chb02": 125.7,
+   "chb03": 134.6,
+   "chb04": 135.3,
+   "chb05": 134.4,
+   "chb06": 136.4,
+   "chb07": 130.5,
+   "chb08": 145.0,
+   "chb09": 133.1,
+   "chb10": 138.6,
+   "chb11": 137.4,
+   "chb13": 145.1,
+   "chb14": 136.7,
+   "chb15": 168.9,
+   "chb16": 131.5,
+   "chb17": 126.0,
+   "chb18": 130.4,
+   "chb19": 128.1,
+   "chb20": 132.1,
+   "chb21": 132.5,
+   "chb22": 119.3,
+   "chb23": 119.0
+  }
+ },
+ "guard2": {
+  "n_compared": 528,
+  "n_unmatched": 0,
+  "n_reference_rows": 528,
+  "reference": "patient_means.csv.gz",
+  "reference_decimals": 8,
+  "tol": 1e-09,
+  "max_abs_diff_rounded": 0.0,
+  "max_abs_diff_raw": 4.999107655612178e-09,
+  "n_window_count_mismatches": 0,
+  "worst_row": {
+   "patient": "chb01",
+   "f0": 3.0,
+   "method": "A",
+   "kind": "interictal",
+   "recomputed": 0.10154164576568674,
+   "reference": 0.10154165
+  },
+  "ok": true
+ },
+ "guard4": {
+  "eta": {
+   "A|0.2|0.2|3": 0.158203125,
+   "A|0.2|0.2|6": 0.18593750000000003,
+   "A|0.2|0.2|10": 0.24984375000000003,
+   "A|0.2|0.2|20": 0.41437499999999994,
+   "B|0.2|0.2|3": 0.1494140625,
+   "B|0.2|0.2|6": 0.18593750000000003,
+   "B|0.2|0.2|10": 0.25625000000000003,
+   "B|0.2|0.2|20": 0.425,
+   "A|0.4|0.2|3": 0.2142333984375,
+   "A|0.4|0.2|6": 0.21875000000000003,
+   "A|0.4|0.2|10": 0.24343750000000003,
+   "A|0.4|0.2|20": 0.41437499999999994,
+   "B|0.4|0.2|3": 0.23345947265625,
+   "B|0.4|0.2|6": 0.24609375000000006,
+   "B|0.4|0.2|10": 0.28828125000000004,
+   "B|0.4|0.2|20": 0.46484375
+  },
+  "mean_pE": {
+   "A|0.2|0.2|3": 0.1522857945389853,
+   "A|0.2|0.2|6": 0.15088490114206599,
+   "A|0.2|0.2|10": 0.15019907214864112,
+   "A|0.2|0.2|20": 0.15010488658822424,
+   "B|0.2|0.2|3": 0.1491270684972282,
+   "B|0.2|0.2|6": 0.14812822726753128,
+   "B|0.2|0.2|10": 0.14819713148582012,
+   "B|0.2|0.2|20": 0.15146519144773313,
+   "A|0.4|0.2|3": 0.14967634050771433,
+   "A|0.4|0.2|6": 0.15195713654544446,
+   "A|0.4|0.2|10": 0.14856804094003404,
+   "A|0.4|0.2|20": 0.15047690938706856,
+   "B|0.4|0.2|3": 0.14766923149911199,
+   "B|0.4|0.2|6": 0.14803849929437202,
+   "B|0.4|0.2|10": 0.14918212433456948,
+   "B|0.4|0.2|20": 0.15024154305163215
+  },
+  "rounds": {
+   "A|0.2|0.2|3": 1,
+   "A|0.2|0.2|6": 2,
+   "A|0.2|0.2|10": 3,
+   "A|0.2|0.2|20": 3,
+   "B|0.2|0.2|3": 2,
+   "B|0.2|0.2|6": 2,
+   "B|0.2|0.2|10": 0,
+   "B|0.2|0.2|20": 0,
+   "A|0.4|0.2|3": 3,
+   "A|0.4|0.2|6": 0,
+   "A|0.4|0.2|10": 2,
+   "A|0.4|0.2|20": 3,
+   "B|0.4|0.2|3": 2,
+   "B|0.4|0.2|6": 1,
+   "B|0.4|0.2|10": 1,
+   "B|0.4|0.2|20": 3
+  },
+  "n_eval": {
+   "A|0.2|0.2|3": 4,
+   "A|0.2|0.2|6": 4,
+   "A|0.2|0.2|10": 5,
+   "A|0.2|0.2|20": 5,
+   "B|0.2|0.2|3": 5,
+   "B|0.2|0.2|6": 4,
+   "B|0.2|0.2|10": 1,
+   "B|0.2|0.2|20": 1,
+   "A|0.4|0.2|3": 7,
+   "A|0.4|0.2|6": 2,
+   "A|0.4|0.2|10": 4,
+   "A|0.4|0.2|20": 5,
+   "B|0.4|0.2|3": 7,
+   "B|0.4|0.2|6": 4,
+   "B|0.4|0.2|10": 3,
+   "B|0.4|0.2|20": 5
+  },
+  "trace": {
+   "A|0.2|0.2|3": [
+    {
+     "eta": 0.1125,
+     "mean": 0.11014266240059128,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.140625,
+     "mean": 0.13705385471962597,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.17578125,
+     "mean": 0.16637228542293897,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.158203125,
+     "mean": 0.1522857945389853,
+     "stage": "bisection"
+    }
+   ],
+   "A|0.2|0.2|6": [
+    {
+     "eta": 0.17500000000000002,
+     "mean": 0.14277460482237297,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.21875000000000003,
+     "mean": 0.1733604399543782,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.19687500000000002,
+     "mean": 0.158678808174201,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.18593750000000003,
+     "mean": 0.15088490114206599,
+     "stage": "bisection"
+    }
+   ],
+   "A|0.2|0.2|10": [
+    {
+     "eta": 0.25625000000000003,
+     "mean": 0.15383309338230827,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.20500000000000002,
+     "mean": 0.1230850694432371,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.23062500000000002,
+     "mean": 0.13893922719841295,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.24343750000000003,
+     "mean": 0.14650566147250693,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.24984375000000003,
+     "mean": 0.15019907214864112,
+     "stage": "bisection"
+    }
+   ],
+   "A|0.2|0.2|20": [
+    {
+     "eta": 0.425,
+     "mean": 0.1539162780256836,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.33999999999999997,
+     "mean": 0.12180970592904718,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.38249999999999995,
+     "mean": 0.13832158832699312,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.40374999999999994,
+     "mean": 0.14623526903421416,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.41437499999999994,
+     "mean": 0.15010488658822424,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.2|0.2|3": [
+    {
+     "eta": 0.1125,
+     "mean": 0.11463654114250225,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.140625,
+     "mean": 0.14145137047297887,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.17578125,
+     "mean": 0.1703308765875923,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.158203125,
+     "mean": 0.15648935783711213,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.1494140625,
+     "mean": 0.1491270684972282,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.2|0.2|6": [
+    {
+     "eta": 0.17500000000000002,
+     "mean": 0.14029857734865378,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.21875000000000003,
+     "mean": 0.1698881084906534,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.19687500000000002,
+     "mean": 0.15566214576290183,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.18593750000000003,
+     "mean": 0.14812822726753128,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.2|0.2|10": [
+    {
+     "eta": 0.25625000000000003,
+     "mean": 0.14819713148582012,
+     "stage": "probe"
+    }
+   ],
+   "B|0.2|0.2|20": [
+    {
+     "eta": 0.425,
+     "mean": 0.15146519144773313,
+     "stage": "probe"
+    }
+   ],
+   "A|0.4|0.2|3": [
+    {
+     "eta": 0.1125,
+     "mean": 0.07232010706792326,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.140625,
+     "mean": 0.09555444509986041,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.17578125,
+     "mean": 0.12277690459614243,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.2197265625,
+     "mean": 0.15326744822495544,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.19775390625,
+     "mean": 0.1385270978883548,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.208740234375,
+     "mean": 0.1460228546405034,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.2142333984375,
+     "mean": 0.14967634050771433,
+     "stage": "bisection"
+    }
+   ],
+   "A|0.4|0.2|6": [
+    {
+     "eta": 0.17500000000000002,
+     "mean": 0.12261762603776735,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.21875000000000003,
+     "mean": 0.15195713654544446,
+     "stage": "expand"
+    }
+   ],
+   "A|0.4|0.2|10": [
+    {
+     "eta": 0.25625000000000003,
+     "mean": 0.15557872563974967,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.20500000000000002,
+     "mean": 0.12602315544152218,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.23062500000000002,
+     "mean": 0.14130880821983366,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.24343750000000003,
+     "mean": 0.14856804094003404,
+     "stage": "bisection"
+    }
+   ],
+   "A|0.4|0.2|20": [
+    {
+     "eta": 0.425,
+     "mean": 0.1542126323717497,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.33999999999999997,
+     "mean": 0.12257889744430724,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.38249999999999995,
+     "mean": 0.13889591030237927,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.40374999999999994,
+     "mean": 0.14667911279064125,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.41437499999999994,
+     "mean": 0.15047690938706856,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.4|0.2|3": [
+    {
+     "eta": 0.1125,
+     "mean": 0.06744841042659708,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.140625,
+     "mean": 0.08817473955217209,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.17578125,
+     "mean": 0.11240314094169962,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.2197265625,
+     "mean": 0.13976971715199527,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.274658203125,
+     "mean": 0.16963165374318762,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.2471923828125,
+     "mean": 0.15527241211611156,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.23345947265625,
+     "mean": 0.14766923149911199,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.4|0.2|6": [
+    {
+     "eta": 0.17500000000000002,
+     "mean": 0.1078278932384578,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.21875000000000003,
+     "mean": 0.13340972894550135,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.27343750000000006,
+     "mean": 0.16169219112595318,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.24609375000000006,
+     "mean": 0.14803849929437202,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.4|0.2|10": [
+    {
+     "eta": 0.25625000000000003,
+     "mean": 0.13452770682762608,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.32031250000000006,
+     "mean": 0.16289540053139515,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.28828125000000004,
+     "mean": 0.14918212433456948,
+     "stage": "bisection"
+    }
+   ],
+   "B|0.4|0.2|20": [
+    {
+     "eta": 0.425,
+     "mean": 0.13786911510750915,
+     "stage": "probe"
+    },
+    {
+     "eta": 0.53125,
+     "mean": 0.1694420375631642,
+     "stage": "expand"
+    },
+    {
+     "eta": 0.478125,
+     "mean": 0.15422151660408592,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.4515625,
+     "mean": 0.14618989189156298,
+     "stage": "bisection"
+    },
+    {
+     "eta": 0.46484375,
+     "mean": 0.15024154305163215,
+     "stage": "bisection"
+    }
+   ]
+  },
+  "target": 0.15,
+  "tol": 0.003,
+  "step": 1.25,
+  "n_subjects": 22,
+  "n_blocks": 44,
+  "cells": [
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.4,
+    0.2
+   ]
+  ],
+  "total_evaluations": 66,
+  "ok": true,
+  "seconds": 520.4,
+  "reused": false
+ },
+ "part1_run": {
+  "seconds": 261.4,
+  "cells": [
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.4,
+    0.2
+   ]
+  ],
+  "worst_trace_err": 7.578382366091319e-13,
+  "ac_series_scored": 613120,
+  "ac_series_reaching_1_over_e": 613120,
+  "patient_seconds": {
+   "chb01": 213.9,
+   "chb02": 187.6,
+   "chb03": 212.5,
+   "chb04": 206.3,
+   "chb05": 219.4,
+   "chb06": 212.1,
+   "chb07": 211.9,
+   "chb08": 225.9,
+   "chb09": 204.1,
+   "chb10": 215.5,
+   "chb11": 218.4,
+   "chb13": 223.1,
+   "chb14": 209.5,
+   "chb15": 261.3,
+   "chb16": 211.1,
+   "chb17": 204.5,
+   "chb18": 208.4,
+   "chb19": 200.1,
+   "chb20": 211.9,
+   "chb21": 209.7,
+   "chb22": 195.8,
+   "chb23": 187.2
+  }
+ },
+ "M1": {
+  "quantity": "rel_swing",
+  "cell": "theta=0.2,g=0.2",
+  "label": "M1 - relative swing of p_E at matched mean p_E, A minus B",
+  "overall": "HOLDS",
+  "n_A_less_stable": 0,
+  "n_B_less_stable": 4,
+  "per_f0": [
+   {
+    "f0": 3.0,
+    "mean_A": 0.843435,
+    "mean_B": 0.895952,
+    "mean_diff": -0.052517,
+    "ci_lo": -0.0551,
+    "ci_hi": -0.049976,
+    "wilcoxon_p": 4.76837158203125e-07,
+    "rank_biserial": -1.0,
+    "n_A_less": 22,
+    "n_patients": 22,
+    "verdict": "B less stable"
+   },
+   {
+    "f0": 6.0,
+    "mean_A": 0.809727,
+    "mean_B": 0.841547,
+    "mean_diff": -0.03182,
+    "ci_lo": -0.033989,
+    "ci_hi": -0.02953,
+    "wilcoxon_p": 4.76837158203125e-07,
+    "rank_biserial": -1.0,
+    "n_A_less": 22,
+    "n_patients": 22,
+    "verdict": "B less stable"
+   },
+   {
+    "f0": 10.0,
+    "mean_A": 0.787395,
+    "mean_B": 0.821877,
+    "mean_diff": -0.034482,
+    "ci_lo": -0.038008,
+    "ci_hi": -0.030783,
+    "wilcoxon_p": 4.76837158203125e-07,
+    "rank_biserial": -1.0,
+    "n_A_less": 22,
+    "n_patients": 22,
+    "verdict": "B less stable"
+   },
+   {
+    "f0": 20.0,
+    "mean_A": 0.776921,
+    "mean_B": 0.814866,
+    "mean_diff": -0.037945,
+    "ci_lo": -0.04311,
+    "ci_hi": -0.032824,
+    "wilcoxon_p": 4.76837158203125e-07,
+    "rank_biserial": -1.0,
+    "n_A_less": 22,
+    "n_patients": 22,
+    "verdict": "B less stable"
+   }
+  ]
+ },
+ "M1_flip_cell": [
+  {
+   "f0": 3.0,
+   "mean_A": 0.880498,
+   "mean_B": 0.84848,
+   "mean_diff": 0.032018,
+   "ci_lo": 0.027647,
+   "ci_hi": 0.036699,
+   "wilcoxon_p": 4.76837158203125e-07,
+   "rank_biserial": 1.0,
+   "n_patients": 22,
+   "verdict": "A less stable"
+  },
+  {
+   "f0": 6.0,
+   "mean_A": 0.855664,
+   "mean_B": 0.805035,
+   "mean_diff": 0.050629,
+   "ci_lo": 0.045843,
+   "ci_hi": 0.055984,
+   "wilcoxon_p": 4.76837158203125e-07,
+   "rank_biserial": 1.0,
+   "n_patients": 22,
+   "verdict": "A less stable"
+  },
+  {
+   "f0": 10.0,
+   "mean_A": 0.822352,
+   "mean_B": 0.757706,
+   "mean_diff": 0.064647,
+   "ci_lo": 0.057816,
+   "ci_hi": 0.07238,
+   "wilcoxon_p": 4.76837158203125e-07,
+   "rank_biserial": 1.0,
+   "n_patients": 22,
+   "verdict": "A less stable"
+  },
+  {
+   "f0": 20.0,
+   "mean_A": 0.773151,
+   "mean_B": 0.753343,
+   "mean_diff": 0.019808,
+   "ci_lo": 0.014183,
+   "ci_hi": 0.026263,
+   "wilcoxon_p": 4.76837158203125e-06,
+   "rank_biserial": 0.9605,
+   "n_patients": 22,
+   "verdict": "A less stable"
+  }
+ ],
+ "T1": {
+  "comparison": "rung 2A - rung 0",
+  "score": "readout32",
+  "labelling": "strict",
+  "mean_rung2A": 0.743457,
+  "mean_rung0": 0.699186,
+  "mean_diff": 0.044271,
+  "ci_lo": -0.053035,
+  "ci_hi": 0.123361,
+  "wilcoxon_p": 0.1054534912109375,
+  "rank_biserial": 0.3992,
+  "n_patients": 22,
+  "p2rev02_lda_bar": 0.774,
+  "verdict": "NO DIFFERENCE",
+  "ok": true
+ },
+ "twin_overall": [
+  {
+   "labelling": "strict",
+   "rung": "0",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.539675,
+   "sd_over_seeds": 0.010172,
+   "mean_oracle": 0.765881,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "0",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.667588,
+   "sd_over_seeds": 0.00838,
+   "mean_oracle": 0.760866,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "0",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.582937,
+   "sd_over_seeds": 0.008704,
+   "mean_oracle": 0.749092,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "0",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.508229,
+   "sd_over_seeds": 0.009425,
+   "mean_oracle": 0.757825,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "0",
+   "score": "readout32",
+   "mean_over_seeds": 0.699186,
+   "sd_over_seeds": 0.008909,
+   "mean_oracle": 0.807394,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "1",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.727333,
+   "sd_over_seeds": 0.009419,
+   "mean_oracle": 0.788571,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "1",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.724004,
+   "sd_over_seeds": 0.011117,
+   "mean_oracle": 0.802571,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "1",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.634905,
+   "sd_over_seeds": 0.011208,
+   "mean_oracle": 0.776242,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "1",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.526183,
+   "sd_over_seeds": 0.007775,
+   "mean_oracle": 0.780738,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "1",
+   "score": "readout32",
+   "mean_over_seeds": 0.725472,
+   "sd_over_seeds": 0.006377,
+   "mean_oracle": 0.788956,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2A",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.706178,
+   "sd_over_seeds": 0.008273,
+   "mean_oracle": 0.762455,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2A",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.753496,
+   "sd_over_seeds": 0.011073,
+   "mean_oracle": 0.807586,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2A",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.703234,
+   "sd_over_seeds": 0.010843,
+   "mean_oracle": 0.758556,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2A",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.560712,
+   "sd_over_seeds": 0.007742,
+   "mean_oracle": 0.770831,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2A",
+   "score": "readout32",
+   "mean_over_seeds": 0.743457,
+   "sd_over_seeds": 0.00782,
+   "mean_oracle": 0.794568,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2B",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.726184,
+   "sd_over_seeds": 0.009735,
+   "mean_oracle": 0.779909,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2B",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.744074,
+   "sd_over_seeds": 0.010848,
+   "mean_oracle": 0.804393,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2B",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.666851,
+   "sd_over_seeds": 0.011364,
+   "mean_oracle": 0.760162,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2B",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.547103,
+   "sd_over_seeds": 0.008096,
+   "mean_oracle": 0.773452,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "strict",
+   "rung": "2B",
+   "score": "readout32",
+   "mean_over_seeds": 0.734026,
+   "sd_over_seeds": 0.004988,
+   "mean_oracle": 0.804056,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "0",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.55619,
+   "sd_over_seeds": 0.01073,
+   "mean_oracle": 0.682844,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "0",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.609946,
+   "sd_over_seeds": 0.006869,
+   "mean_oracle": 0.701322,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "0",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.538486,
+   "sd_over_seeds": 0.008105,
+   "mean_oracle": 0.669055,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "0",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.453758,
+   "sd_over_seeds": 0.008893,
+   "mean_oracle": 0.684239,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "0",
+   "score": "readout32",
+   "mean_over_seeds": 0.624713,
+   "sd_over_seeds": 0.011612,
+   "mean_oracle": 0.661514,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "1",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.639032,
+   "sd_over_seeds": 0.007388,
+   "mean_oracle": 0.701748,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "1",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.595684,
+   "sd_over_seeds": 0.010294,
+   "mean_oracle": 0.709495,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "1",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.533914,
+   "sd_over_seeds": 0.010268,
+   "mean_oracle": 0.696306,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "1",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.454634,
+   "sd_over_seeds": 0.007784,
+   "mean_oracle": 0.705393,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "1",
+   "score": "readout32",
+   "mean_over_seeds": 0.614105,
+   "sd_over_seeds": 0.010959,
+   "mean_oracle": 0.659311,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2A",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.62915,
+   "sd_over_seeds": 0.008449,
+   "mean_oracle": 0.707966,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2A",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.629794,
+   "sd_over_seeds": 0.008895,
+   "mean_oracle": 0.700285,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2A",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.573371,
+   "sd_over_seeds": 0.010216,
+   "mean_oracle": 0.68317,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2A",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.480883,
+   "sd_over_seeds": 0.007335,
+   "mean_oracle": 0.687028,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2A",
+   "score": "readout32",
+   "mean_over_seeds": 0.63535,
+   "sd_over_seeds": 0.01085,
+   "mean_oracle": 0.681851,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2B",
+   "score": "scalar 3 Hz",
+   "mean_over_seeds": 0.637985,
+   "sd_over_seeds": 0.008188,
+   "mean_oracle": 0.71307,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2B",
+   "score": "scalar 6 Hz",
+   "mean_over_seeds": 0.612663,
+   "sd_over_seeds": 0.00937,
+   "mean_oracle": 0.691403,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2B",
+   "score": "scalar 10 Hz",
+   "mean_over_seeds": 0.547385,
+   "sd_over_seeds": 0.010262,
+   "mean_oracle": 0.686835,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2B",
+   "score": "scalar 20 Hz",
+   "mean_over_seeds": 0.470658,
+   "sd_over_seeds": 0.007573,
+   "mean_oracle": 0.697,
+   "n_patients": 22,
+   "n_seeds": 10
+  },
+  {
+   "labelling": "original",
+   "rung": "2B",
+   "score": "readout32",
+   "mean_over_seeds": 0.627956,
+   "sd_over_seeds": 0.009471,
+   "mean_oracle": 0.679034,
+   "n_patients": 22,
+   "n_seeds": 10
+  }
+ ],
+ "stage_seconds": {
+  "guard1": 9.6,
+  "guard3": 6.0,
+  "rungs": 169.0,
+  "matching": 520.4,
+  "part1": 261.4,
+  "analysis": 28.4
+ },
+ "runtime_s": 994.8,
+ "wall_seconds_this_invocation": 1003.6
+}

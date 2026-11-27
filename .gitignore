@@ -144,3 +144,9 @@ arxiv_preflight/*.out
 # aggregate behind every table in the report is patient_means.csv.gz.
 results/prompt097/unit_stats.csv.gz
 results/prompt097/cache/
+
+# PROMPT 098: the rung values, the Part 1 run and the window-level pickles are
+# derived from results/prompt097/cache and the script. The tracked aggregates
+# behind every table in the report are matched_patient_means.csv.gz,
+# twin_scalar_auc.csv.gz and twin_readout_auc.csv.
+results/prompt098/cache/
