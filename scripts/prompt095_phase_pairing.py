@@ -486,29 +486,55 @@ def guard_bar(cache_p2):
 # CACHE BUILD  (one EDF pass; guard 1 runs inside it)
 # =============================================================================
 
-def build_subject(subject: str):
-    from threadpoolctl import threadpool_limits
-    with threadpool_limits(limits=1):
-        return _build_subject(subject)
+def new_guard1_tally() -> dict:
+    """Empty guard 1 accumulator for iter_windows()."""
+    return dict(n=0, max_abs_cov_diff=0.0, meta_mismatches=0,
+                preprocess_max_dev=0.0, n_cached=0)
 
 
-def _build_subject(subject: str):
+def guard1_summary(t: dict) -> dict:
+    """Guard 1 from a filled tally: the rebuilt 8x8 covariance of every
+    window equals the cached P2REV-02 row to GUARD1_TOL, the metadata
+    matches row by row, and the window count matches."""
+    return dict(n_windows=t['n'], max_abs_cov_diff=t['max_abs_cov_diff'],
+                meta_mismatches=t['meta_mismatches'],
+                n_cached=t['n_cached'],
+                count_match=bool(t['n'] == t['n_cached']),
+                preprocess_max_dev=t['preprocess_max_dev'],
+                ok=bool(t['max_abs_cov_diff'] < GUARD1_TOL
+                        and t['meta_mismatches'] == 0
+                        and t['n'] == t['n_cached']))
+
+
+def iter_windows(subject: str, tally: dict | None = None):
+    """P2REV-02's windows for one patient, rebuilt from the EDFs one at a
+    time, with guard 1 carried alongside.
+
+    The plan comes from `p2.build_window_plan`, the reading from
+    `read_edf_segment`, the preprocessing from `preprocess_with_logvar`, and
+    the window is dropped on exactly the two conditions P2REV-02 drops it on,
+    so the n-th yielded window is the n-th row of the cached arrays.
+
+    Yields dict(row, fname, start, end, kind, seizure_id, x, fs, logvar,
+    cov8, cov_diff, meta_ok, dev). If `tally` is given (from
+    new_guard1_tally()) it accumulates guard 1; pass it to guard1_summary()
+    when the loop ends.
+
+    Factored out of _build_subject so that later prompts can reuse the
+    rebuild and guard 1 by import without recomputing PROMPT 095's own
+    quantities.
+    """
     sd = p2.DATA_ROOT / subject
     planned = p2.build_window_plan(sd)
     if planned is None:
-        return None
+        return
     plan, _ = planned
 
     cp = p2.CACHE_DIR / f'{subject}.npz'
     z = np.load(cp, allow_pickle=True)
     cached = {k: z[k] for k in z.files}
-
-    R_H, R_L, logvars = [], [], []
-    kinds, sids, files, starts = [], [], [], []
-    stats_rows, check_rows = [], []
-    g1_max_cov, g1_meta_bad, g1_n = 0.0, 0, 0
-    prep_max_dev = 0.0
-    n_fail = 0
+    if tally is not None:
+        tally['n_cached'] = int(len(cached['kind']))
 
     row_i = 0
     for fname, a, b, kind, sid in plan:
@@ -520,20 +546,45 @@ def _build_subject(subject: str):
             continue
         fs = int(fs)
         x, logvar, dev = preprocess_with_logvar(data, fs)
-        prep_max_dev = max(prep_max_dev, dev)
 
         # ---- GUARD 1: same window as P2REV-02 ------------------------------
         cov8 = make_spd(compute_covariance_ledoit_wolf(x))
         d_cov = float(np.max(np.abs(cov8 - cached['covs'][row_i])))
-        g1_max_cov = max(g1_max_cov, d_cov)
         meta_ok = (str(cached['src_file'][row_i]) == fname
                    and abs(float(cached['start'][row_i]) - a) < 1e-9
                    and int(cached['kind'][row_i]) == kind
                    and int(cached['seizure_id'][row_i]) == sid)
-        if not meta_ok:
-            g1_meta_bad += 1
-        g1_n += 1
+        if tally is not None:
+            tally['n'] += 1
+            tally['max_abs_cov_diff'] = max(tally['max_abs_cov_diff'], d_cov)
+            tally['preprocess_max_dev'] = max(tally['preprocess_max_dev'],
+                                              dev)
+            if not meta_ok:
+                tally['meta_mismatches'] += 1
+
+        yield dict(row=row_i, fname=fname, start=a, end=b, kind=kind,
+                   seizure_id=sid, x=x, fs=fs, logvar=logvar, cov8=cov8,
+                   cov_diff=d_cov, meta_ok=meta_ok, dev=dev)
         row_i += 1
+
+
+def build_subject(subject: str):
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(limits=1):
+        return _build_subject(subject)
+
+
+def _build_subject(subject: str):
+    R_H, R_L, logvars = [], [], []
+    kinds, sids, files, starts = [], [], [], []
+    stats_rows, check_rows = [], []
+    tally = new_guard1_tally()
+    n_fail = 0
+
+    for w in iter_windows(subject, tally):
+        fname, a, kind, sid = (w['fname'], w['start'], w['kind'],
+                               w['seizure_id'])
+        x, fs, logvar = w['x'], w['fs'], w['logvar']
 
         trim = int(round(TRIM_SEC * fs))
         lags = [max(1, int(round(ms * fs / 1000.0))) for ms in LAG_MS]
@@ -614,13 +665,7 @@ def _build_subject(subject: str):
     if not R_H:
         return None
 
-    guard1 = dict(n_windows=g1_n, max_abs_cov_diff=g1_max_cov,
-                  meta_mismatches=g1_meta_bad,
-                  n_cached=int(len(cached['kind'])),
-                  count_match=bool(g1_n == len(cached['kind'])),
-                  preprocess_max_dev=prep_max_dev,
-                  ok=bool(g1_max_cov < GUARD1_TOL and g1_meta_bad == 0
-                          and g1_n == len(cached['kind'])))
+    guard1 = guard1_summary(tally)
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(

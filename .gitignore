@@ -138,3 +138,9 @@ arxiv_preflight/*.out
 !results/**/*.csv
 !results/**/*.png
 !analysis_results/**/*.csv
+
+# PROMPT 097: the per-row table is 109 MB (over GitHub's 100 MB file limit)
+# and the window cache, shards and run pickle are derived. The tracked
+# aggregate behind every table in the report is patient_means.csv.gz.
+results/prompt097/unit_stats.csv.gz
+results/prompt097/cache/
