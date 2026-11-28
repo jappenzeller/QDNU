@@ -150,3 +150,10 @@ results/prompt097/cache/
 # behind every table in the report are matched_patient_means.csv.gz,
 # twin_scalar_auc.csv.gz and twin_readout_auc.csv.
 results/prompt098/cache/
+
+# PROMPT 099: the per-row pair and twin readings, the per-block shards, the
+# merged run pickle and the feature matrices are derived from
+# results/prompt097/cache and the script. The tracked aggregates behind every
+# table in the report are pair_patient_means.csv.gz, twin_patient_means.csv.gz
+# and the named summary tables.
+results/prompt099/cache/
